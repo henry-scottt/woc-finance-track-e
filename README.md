@@ -1,5 +1,4 @@
-# woc-finance-track-e
-Location-specific ROI dashboard for Wasatch Outdoor Co. capital investment decisions — IS Finance track project.
+
 # WOC Capital Planning Decision Support System
 **KPMG-Sponsored IS Consulting Challenge · IS 3060 · Team: The Financers · Track E: Financial Analytics & Decision Support**
 
