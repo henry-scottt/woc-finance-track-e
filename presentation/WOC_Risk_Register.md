@@ -1,6 +1,6 @@
 # WOC Risk Register: Capital Investment Dashboard and Request Workflow
 
-**Team:** The Financers · **Track E:** Financial Analytics & Decision Support
+**Team:** The Financers (Kolby Crawford, Henry Scott, Isaac Stalberger, Alaina Mears) · **Track E:** Financial Analytics & Decision Support
 **Scope:** risks from putting WOC's capital investment data, the capital request workflow and AI-drafted investment summaries into one shared system.
 **Ratings:** team assessments (High, Medium, Low). Controls are sized for a mid-sized company with limited IT staff.
 

@@ -1,6 +1,6 @@
 # WOC Capital Investment Dashboard (Lab 7 applied to WOC): Prompt Log
 
-**Team:** The Financers · **Track:** E, Financial Analytics & Decision Support
+**Team:** The Financers (Kolby Crawford, Henry Scott, Isaac Stalberger, Alaina Mears) · **Track:** E, Financial Analytics & Decision Support
 **AI tool:** Claude (Anthropic), used with the instructor's permission for AI-assisted ("vibe-coded") development
 **Date built:** November 18, 2026
 **Files:** `woc_dashboard_v1.html`, `woc_dashboard_v2.html` (final), in this folder
