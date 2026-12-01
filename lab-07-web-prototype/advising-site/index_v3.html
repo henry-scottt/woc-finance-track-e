@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ridgeview State University | Business Advising Center (Draft 3)</title>
+
+  <!-- Bootstrap 5 CSS (responsive grid, navbar, components) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts: serif for headings, sans-serif for body text -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Color and type tokens ===== */
+    :root {
+      --ink: #1d2b3a;      /* main text, navbar */
+      --pine: #2f6b4f;     /* university green */
+      --pine-dark: #234f3b;
+      --paper: #f6f7f4;    /* page background */
+      --sun: #e9b949;      /* highlight color */
+      --line: #d6ddd8;     /* borders */
+    }
+    body { font-family: "Public Sans", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; }
+    .navbar { background: var(--ink); }
+    .navbar-brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; }
+
+    /* Hero section */
+    .hero { background: var(--pine); color: #fff; padding: 4.5rem 0 3.5rem; border-bottom: 6px solid var(--sun); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; line-height: 1.1; }
+    .hero p { max-width: 60ch; font-size: 1.1rem; opacity: .92; }
+
+    section { padding: 3.5rem 0; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; height: 100%; }
+
+    /* Current process steps (a real sequence, so numbered) */
+    .step-num { display: inline-block; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sun); color: var(--ink);
+                font-weight: 600; text-align: center; line-height: 2rem; margin-right: .5rem; }
+
+    .update { border-left: 4px solid var(--pine); background: #fff; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .update small { color: #5b6773; }
+
+    footer { background: var(--ink); color: #cfd6dc; padding: 2rem 0; }
+    footer a { color: #fff; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+    /* ===== NEW IN DRAFT 2 ===== */
+    .new-tag { display:inline-block; font-size:.75rem; font-weight:600; background:var(--sun); color:var(--ink);
+               padding:.1rem .5rem; border-radius:3px; vertical-align:middle; margin-left:.5rem; }
+    .advisor-result { border:2px solid var(--pine); border-radius:6px; padding:1.25rem; background:#fff; }
+    .slot { display:inline-block; border:1px solid var(--pine); color:var(--pine-dark); border-radius:4px;
+            padding:.25rem .6rem; margin:.2rem .2rem 0 0; font-size:.9rem; background:#fff; }
+    .slot.selected, .slot:hover { background:var(--pine); color:#fff; }
+    .btn-pine { background:var(--pine); color:#fff; border:none; }
+    .btn-pine:hover { background:var(--pine-dark); color:#fff; }
+    .confirm-box { border-left:6px solid var(--pine); background:#eaf3ee; padding:1.25rem; border-radius:4px; }
+
+    /* ===== NEW IN DRAFT 3 ===== */
+    .new3 { background:var(--pine); color:#fff; }
+    .rec-box { border:2px dashed var(--pine); border-radius:6px; padding:1.25rem; background:#fff; }
+    .progress-bar { background:var(--pine); }
+    .stat { background:#fff; border:1px solid var(--line); border-top:4px solid var(--pine); border-radius:6px; padding:1rem; }
+    .stat .num { font-family:"Source Serif 4", Georgia, serif; font-size:2rem; font-weight:700; line-height:1; }
+    .stat.warn { border-top-color: var(--sun); }
+    /* Workflow stages for the tracker (a real sequence) */
+    .stages { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .stage { flex:1 1 120px; text-align:center; padding:.6rem .4rem; border-radius:4px; border:1px solid var(--line); background:#fff; color:#6b7680; }
+    .stage.done { background:#eaf3ee; color:var(--pine-dark); border-color:var(--pine); }
+    .stage.current { background:var(--pine); color:#fff; border-color:var(--pine); font-weight:600; }
+    th.sortable { cursor:pointer; white-space:nowrap; }
+    th.sortable:hover { text-decoration: underline; }
+    .badge-Submitted { background:#e9b949; color:#1d2b3a; }
+    .badge-Reviewed  { background:#7aa7c7; }
+    .badge-Scheduled { background:#2f6b4f; }
+    .badge-Completed { background:#6b7680; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">RSU Business Advising</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prep">Prep Assistant</a></li>
+          <li class="nav-item"><a class="nav-link" href="#find">Find My Advisor</a></li>
+          <li class="nav-item"><a class="nav-link" href="#request">Request Appointment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#track">Track Request</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Advisor Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION: organization and process ===== -->
+  <header class="hero" id="home">
+    <div class="container">
+      <h1>Meet with your business advisor</h1>
+      <p class="mt-3">The Ridgeview State University College of Business Advising Center helps undergraduate students
+         plan courses, stay on track for graduation, and clear registration holds. This page explains how to
+         schedule an advising appointment.</p>
+      <a href="#prep" class="btn btn-warning btn-lg mt-2 me-2">Start with the prep assistant</a>
+      <a href="#track" class="btn btn-outline-light btn-lg mt-2">Track my request</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ABOUT THE PROCESS: who uses it and why ===== -->
+    <section id="about">
+      <div class="container">
+        <h2 class="mb-4">About the advising appointment process</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="panel">
+              <h3 class="h5">Who uses this process</h3>
+              <p>About 2,400 undergraduate business majors and pre-business students use advising each year.
+                 Six academic advisors, two front-desk student assistants, and the advising director manage the requests.</p>
+              <h3 class="h5 mt-3">Why it matters</h3>
+              <p class="mb-0">Every business student must meet with an advisor once per semester to have their registration
+                 hold removed. Advising also covers changing majors, adding a minor, graduation checks, and academic probation plans.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="panel">
+              <h3 class="h5">How to get an appointment (updated)</h3>
+              <p><span class="step-num">1</span>Use the <a href="#prep">Prep Assistant</a> to see whether you need a full appointment and what to bring.</p>
+              <p><span class="step-num">2</span>Use <a href="#find">Find My Advisor</a> to see your assigned advisor and their open times.</p>
+              <p><span class="step-num">3</span>Submit the <a href="#request">online request form</a>. It checks that your information is complete.</p>
+              <p><span class="step-num">4</span>Save your reference number and check its status on <a href="#track">Track Request</a>.</p>
+              <p class="mb-0"><span class="step-num">5</span>Bring your degree audit to the appointment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static advisor assignment list -->
+        <div class="panel mt-4">
+          <h3 class="h5">Advisor assignments</h3>
+          <div class="table-responsive">
+            <table class="table mb-0">
+              <thead><tr><th>Student last name</th><th>Advisor</th><th>Email</th></tr></thead>
+              <tbody>
+                <tr><td>A–C</td><td>Maria Delgado</td><td>mdelgado@rsu.edu</td></tr>
+                <tr><td>D–H</td><td>James Whitaker</td><td>jwhitaker@rsu.edu</td></tr>
+                <tr><td>I–L</td><td>Priya Raman</td><td>praman@rsu.edu</td></tr>
+                <tr><td>M–P</td><td>Kevin O’Brien</td><td>kobrien@rsu.edu</td></tr>
+                <tr><td>Q–S</td><td>Aisha Bello</td><td>abello@rsu.edu</td></tr>
+                <tr><td>T–Z</td><td>Daniel Cho</td><td>dcho@rsu.edu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         NEW FEATURE 3 (Draft 3): APPOINTMENT PREP ASSISTANT (decision aid +
+         readiness checklist + Registrar integration)
+         Process problem: many full appointments were used for 5-minute
+         questions, students arrived without documents, and students did not
+         know their registration date, so they asked for advising too late.
+         Improvement: recommends the right service (walk-in vs. 30/45-minute
+         appointment), builds a checklist of what to bring, and uses Registrar
+         rules to calculate the student's registration window and advising deadline.
+         ===================================================================== -->
+    <section id="prep" class="pt-0">
+      <div class="container">
+        <h2 class="mb-2">Appointment prep assistant <span class="new-tag new3">Draft 3</span></h2>
+        <p class="mb-4">Answer two questions to find out what kind of help you need, when you register, and what to bring.</p>
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="panel">
+              <label for="prepReason" class="form-label fw-semibold">What do you need help with?</label>
+              <select id="prepReason" class="form-select mb-3">
+                <option value="">Choose one</option>
+                <option value="quick">Quick question (form signature, prerequisite check)</option>
+                <option value="register">Registration planning / hold removal</option>
+                <option value="major">Change or add a major or minor</option>
+                <option value="grad">Graduation check</option>
+                <option value="probation">Academic probation plan</option>
+              </select>
+              <label for="prepCredits" class="form-label fw-semibold">Credits completed</label>
+              <input id="prepCredits" type="number" min="0" max="200" class="form-control mb-3" placeholder="e.g., 64">
+              <button id="prepBtn" class="btn btn-pine w-100">Get my recommendation</button>
+            </div>
+          </div>
+          <div class="col-md-7" aria-live="polite">
+            <div id="prepResult"><p class="text-muted">Your recommendation and checklist will appear here.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NEW FEATURE 1 (Draft 2): FIND MY ADVISOR
+         Process problem: students had to read a static table, guess the right
+         advisor, then email back and forth to learn when the advisor is free.
+         Improvement: a search tool that matches the student's last name to the
+         assigned advisor and shows open times in one place.
+         ===================================================================== -->
+    <section id="find" class="pt-0">
+      <div class="container">
+        <h2 class="mb-2">Find my advisor <span class="new-tag">New</span></h2>
+        <p class="mb-4">Enter your last name to see your assigned advisor and their open appointment times this week.</p>
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="panel">
+              <label for="lastNameSearch" class="form-label fw-semibold">Your last name</label>
+              <input type="text" id="lastNameSearch" class="form-control mb-3" placeholder="e.g., Martinez" autocomplete="family-name">
+              <label for="topicFilter" class="form-label fw-semibold">Or browse advisors by specialty</label>
+              <select id="topicFilter" class="form-select">
+                <option value="">All specialties</option>
+                <option value="Accounting">Accounting</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Management">Management</option>
+                <option value="Information Systems">Information Systems</option>
+                <option value="Pre-business">Pre-business</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div id="advisorResults" aria-live="polite">
+              <p class="text-muted">Type your last name to see your advisor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NEW FEATURE 2 (Draft 2): ONLINE APPOINTMENT REQUEST FORM WITH VALIDATION
+         Process problem: requests arrived by email and phone with missing
+         student IDs, unclear reasons, and no preferred times, causing several
+         back-and-forth messages before anything was scheduled.
+         Improvement: one standard intake form that requires every field the
+         advisor needs and checks formats before submission.
+         ===================================================================== -->
+    <section id="request" class="pt-0">
+      <div class="container">
+        <h2 class="mb-2">Request an appointment <span class="new-tag">New</span></h2>
+        <p class="mb-4">All fields are required. Your advisor receives the request immediately.</p>
+        <div class="panel">
+          <form id="requestForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="fullName" required autocomplete="name">
+                <div class="invalid-feedback">Enter your first and last name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="studentId" class="form-label">Student ID (9 digits)</label>
+                <input type="text" class="form-control" id="studentId" inputmode="numeric" maxlength="9" required>
+                <div class="invalid-feedback">Student ID must be exactly 9 digits.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">RSU email</label>
+                <input type="email" class="form-control" id="email" placeholder="name@rsu.edu" required>
+                <div class="invalid-feedback">Use your @rsu.edu email address.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="major" class="form-label">Major</label>
+                <select class="form-select" id="major" required>
+                  <option value="">Choose your major</option>
+                  <option>Accounting</option><option>Finance</option><option>Marketing</option>
+                  <option>Management</option><option>Information Systems</option><option>Pre-business</option>
+                </select>
+                <div class="invalid-feedback">Choose your major.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="reason" class="form-label">Reason for appointment</label>
+                <select class="form-select" id="reason" required>
+                  <option value="">Choose a reason</option>
+                  <option>Registration planning / hold removal</option>
+                  <option>Change or add a major or minor</option>
+                  <option>Graduation check</option>
+                  <option>Academic probation plan</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Choose a reason so your advisor can prepare.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="prefDate" class="form-label">Preferred date</label>
+                <input type="date" class="form-control" id="prefDate" required>
+                <div class="invalid-feedback">Choose a weekday that is not in the past.</div>
+              </div>
+              <div class="col-12">
+                <label for="notes" class="form-label">Questions for your advisor (at least 15 characters)</label>
+                <textarea class="form-control" id="notes" rows="3" required></textarea>
+                <div class="invalid-feedback">Briefly describe what you want to discuss.</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-pine btn-lg mt-4">Send request</button>
+          </form>
+          <!-- Confirmation appears here after a valid submission -->
+          <div id="confirmation" class="mt-4" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         NEW FEATURE 4 (Draft 3): REQUEST STATUS TRACKER
+         Process problem: after sending a request, students had no visibility
+         and emailed or called the front desk to ask "did you get my request?"
+         Improvement: a self-service lookup that shows the workflow stage.
+         ===================================================================== -->
+    <section id="track" class="pt-0">
+      <div class="container">
+        <h2 class="mb-2">Track my request <span class="new-tag new3">Draft 3</span></h2>
+        <p class="mb-4">Enter your reference number (try <strong>ADV-104233</strong>) or your 9-digit student ID.</p>
+        <div class="panel">
+          <div class="input-group mb-3" style="max-width:520px">
+            <input id="trackInput" class="form-control" placeholder="ADV-123456 or student ID" aria-label="Reference number or student ID">
+            <button id="trackBtn" class="btn btn-pine">Check status</button>
+          </div>
+          <div id="trackResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NEW FEATURE 5 (Draft 3): ADVISOR DASHBOARD (searchable, filterable,
+         sortable request queue with summary counts)
+         Process problem: requests lived in six separate email inboxes, so the
+         director could not see workload, and urgent requests (registration
+         holds near the deadline) were buried.
+         Improvement: one shared queue. New form submissions appear here
+         immediately, staff advance each request through the workflow, and
+         the tracker above updates for the student.
+         ===================================================================== -->
+    <section id="dashboard" class="pt-0">
+      <div class="container">
+        <h2 class="mb-2">Advisor dashboard <span class="new-tag new3">Draft 3</span></h2>
+        <p class="mb-4">Staff view of every request. Sample data shown; requests you submit above are added live.</p>
+        <div class="row g-3 mb-3" id="stats"></div>
+        <div class="panel">
+          <div class="row g-2 mb-3">
+            <div class="col-md-5"><input id="dashSearch" class="form-control" placeholder="Search name, ID, or reference" aria-label="Search requests"></div>
+            <div class="col-md-3">
+              <select id="dashStatus" class="form-select" aria-label="Filter by status">
+                <option value="">All statuses</option><option>Submitted</option><option>Reviewed</option><option>Scheduled</option><option>Completed</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <select id="dashAdvisor" class="form-select" aria-label="Filter by advisor"><option value="">All advisors</option></select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th class="sortable" data-key="ref">Reference ↕</th>
+                  <th class="sortable" data-key="name">Student ↕</th>
+                  <th class="sortable" data-key="advisor">Advisor ↕</th>
+                  <th>Reason</th>
+                  <th class="sortable" data-key="date">Preferred date ↕</th>
+                  <th class="sortable" data-key="status">Status ↕</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashBody"></tbody>
+            </table>
+          </div>
+          <p id="dashEmpty" class="text-muted mt-3 d-none">No requests match. Clear the search or filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CURRENT INFORMATION / PROCESS UPDATES ===== -->
+    <section class="pt-0">
+      <div class="container">
+        <h2 class="mb-4">Current information</h2>
+        <div class="update">
+          <strong>Spring 2027 registration opens November 9.</strong>
+          <p class="mb-0">Advising holds must be cleared before your registration time. Appointments fill quickly in late October and early November.</p>
+          <small>Posted October 20, 2026</small>
+        </div>
+        <div class="update">
+          <strong>Walk-in hours</strong>
+          <p class="mb-0">Quick questions (under 10 minutes) are answered Tuesdays and Thursdays, 1:00–3:00 p.m., Business Building room 210. Wait times can exceed one hour.</p>
+          <small>Posted September 2, 2026</small>
+        </div>
+        <div class="update">
+          <strong>Graduation checks</strong>
+          <p class="mb-0">Students graduating in May 2027 should request a graduation check appointment before December 1.</p>
+          <small>Posted September 2, 2026</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: contact and social links ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h2 class="h5 text-white">Contact the Advising Center</h2>
+          <p class="mb-1">Business Building, Room 210</p>
+          <p class="mb-1">Phone: (801) 555-0142</p>
+          <p class="mb-0">Email: <a href="mailto:bizadvising@rsu.edu">bizadvising@rsu.edu</a></p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-1">Office hours: Monday–Friday, 8:00 a.m.–5:00 p.m.</p>
+          <p class="mb-0"><a href="#">Instagram</a> | <a href="#">LinkedIn</a> | <a href="#">Facebook</a></p>
+        </div>
+      </div>
+      <p class="small mt-3 mb-0">© 2026 Ridgeview State University. Draft 3: Innovative process.</p>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================================
+       NEW FEATURE 6 (Draft 3): CONFIRMATION MODAL
+       Gives the student a clear summary and reference number they can't miss.
+       ===================================================================== -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="confirmTitle">Request sent</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" id="goTrack">Track this request</button>
+          <button type="button" class="btn btn-pine" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (needed for the mobile navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- =====================================================================
+       DRAFT 2 JAVASCRIPT (client-side only)
+       ===================================================================== -->
+  <script>
+    // ---- Shared advisor data (one source used by the finder and the form) ----
+    const advisors = [
+      { name: "Maria Delgado",  range: ["A","C"], email: "mdelgado@rsu.edu",  specialty: "Accounting",          slots: ["Mon 9:00", "Mon 2:30", "Wed 10:00", "Fri 1:00"] },
+      { name: "James Whitaker", range: ["D","H"], email: "jwhitaker@rsu.edu", specialty: "Finance",             slots: ["Tue 9:30", "Thu 11:00", "Fri 9:00"] },
+      { name: "Priya Raman",    range: ["I","L"], email: "praman@rsu.edu",    specialty: "Information Systems", slots: ["Mon 11:00", "Tue 3:00", "Wed 1:30", "Thu 9:00"] },
+      { name: "Kevin O’Brien",  range: ["M","P"], email: "kobrien@rsu.edu",   specialty: "Marketing",           slots: ["Wed 9:00", "Thu 2:00"] },
+      { name: "Aisha Bello",    range: ["Q","S"], email: "abello@rsu.edu",    specialty: "Management",          slots: ["Mon 1:00", "Tue 10:30", "Fri 11:00"] },
+      { name: "Daniel Cho",     range: ["T","Z"], email: "dcho@rsu.edu",      specialty: "Pre-business",        slots: ["Tue 1:00", "Wed 3:30", "Thu 10:00", "Fri 2:00"] }
+    ];
+
+    // Returns the advisor assigned to a last name (by first letter)
+    function advisorForLastName(lastName) {
+      const letter = lastName.trim().charAt(0).toUpperCase();
+      if (!/[A-Z]/.test(letter)) return null;
+      return advisors.find(a => letter >= a.range[0] && letter <= a.range[1]) || null;
+    }
+
+    // Builds the HTML card for one advisor
+    function advisorCard(a) {
+      const slots = a.slots.map(s => `<button type="button" class="slot" data-slot="${s}">${s}</button>`).join("");
+      return `<div class="advisor-result mb-3">
+                <h3 class="h5 mb-1">${a.name}</h3>
+                <p class="mb-2 text-muted">Last names ${a.range[0]}–${a.range[1]} · Specialty: ${a.specialty} · ${a.email}</p>
+                <p class="mb-1 fw-semibold">Open times this week</p>
+                <div>${slots}</div>
+              </div>`;
+    }
+
+    // ---- FEATURE 1: Find My Advisor ----
+    const lastNameInput = document.getElementById("lastNameSearch");
+    const topicFilter = document.getElementById("topicFilter");
+    const results = document.getElementById("advisorResults");
+
+    function renderAdvisors() {
+      const name = lastNameInput.value;
+      const topic = topicFilter.value;
+      let list = [];
+      if (name.trim()) {
+        const match = advisorForLastName(name);
+        list = match ? [match] : [];
+        if (!match) { results.innerHTML = '<p class="text-danger">Enter a last name that starts with a letter.</p>'; return; }
+      } else if (topic) {
+        list = advisors.filter(a => a.specialty === topic);
+      } else {
+        results.innerHTML = '<p class="text-muted">Type your last name to see your advisor.</p>';
+        return;
+      }
+      results.innerHTML = list.map(advisorCard).join("") +
+        '<p class="small text-muted">Select a time, then complete the request form below. The time is added to your request.</p>';
+    }
+    lastNameInput.addEventListener("input", () => { topicFilter.value = ""; renderAdvisors(); });
+    topicFilter.addEventListener("change", () => { lastNameInput.value = ""; renderAdvisors(); });
+
+    // Clicking a time slot remembers it and moves the student to the form (integration of the two features)
+    let selectedSlot = "";
+    results.addEventListener("click", e => {
+      if (!e.target.classList.contains("slot")) return;
+      document.querySelectorAll(".slot").forEach(s => s.classList.remove("selected"));
+      e.target.classList.add("selected");
+      selectedSlot = e.target.dataset.slot;
+      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // ---- FEATURE 2: Request form validation ----
+    const form = document.getElementById("requestForm");
+    const today = new Date(); today.setHours(0,0,0,0);
+    document.getElementById("prefDate").min = today.toISOString().split("T")[0];
+
+    // Custom rules beyond basic "required"
+    function validateField(el) {
+      const v = el.value.trim();
+      let ok = v.length > 0;
+      if (el.id === "fullName")  ok = /^\S+\s+\S+/.test(v);
+      if (el.id === "studentId") ok = /^\d{9}$/.test(v);
+      if (el.id === "email")     ok = /^[^\s@]+@rsu\.edu$/i.test(v);
+      if (el.id === "notes")     ok = v.length >= 15;
+      if (el.id === "prefDate" && v) {
+        const d = new Date(v + "T00:00:00");
+        ok = d >= today && d.getDay() !== 0 && d.getDay() !== 6;   // no past dates or weekends
+      }
+      el.classList.toggle("is-invalid", !ok);
+      el.classList.toggle("is-valid", ok);
+      return ok;
+    }
+    // Check a field when the user leaves it; once a field shows an error,
+    // re-check it while they type so the message clears right away
+    form.querySelectorAll("input, select, textarea").forEach(el => {
+      el.addEventListener("blur", () => validateField(el));
+      ["input", "change"].forEach(evt => el.addEventListener(evt, () => {
+        if (el.classList.contains("is-invalid")) validateField(el);
+      }));
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll("input, select, textarea")];
+      const allValid = fields.map(validateField).every(Boolean);
+      if (!allValid) {
+        form.querySelector(".is-invalid").focus();
+        return;
+      }
+      const name = document.getElementById("fullName").value.trim();
+      const lastName = name.split(/\s+/).pop();
+      const advisor = advisorForLastName(lastName);
+      const ref = "ADV-" + Math.floor(100000 + Math.random() * 900000);
+      // Draft 3: add the request to the shared queue so it appears on the dashboard and tracker
+      requests.push({
+        ref, name, id: document.getElementById("studentId").value.trim(),
+        advisor: advisor ? advisor.name : "Front desk",
+        reason: document.getElementById("reason").value,
+        date: document.getElementById("prefDate").value,
+        status: "Submitted"
+      });
+      renderDashboard();
+      const summary =
+        `<p class="mb-1">Reference number: <strong>${ref}</strong></p>
+         <p class="mb-1">Routed to: <strong>${advisor ? advisor.name : "Front desk"}</strong></p>
+         <p class="mb-1">Reason: ${document.getElementById("reason").value}</p>
+         <p class="mb-1">Preferred: ${document.getElementById("prefDate").value}${selectedSlot ? " (selected time: " + selectedSlot + ")" : ""}</p>
+         <p class="mb-0">Status: Submitted. Check progress any time under Track Request.</p>`;
+      document.getElementById("confirmBody").innerHTML = summary;
+      document.getElementById("confirmation").innerHTML = `<div class="confirm-box">${summary}</div>`;
+      document.getElementById("trackInput").value = ref;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("confirmModal")).show();
+      form.reset();
+      fields.forEach(f => f.classList.remove("is-valid"));
+      selectedSlot = "";
+    });
+
+    /* =====================================================================
+       DRAFT 3 JAVASCRIPT
+       ===================================================================== */
+
+    // ---- Shared request queue (sample data). Used by tracker AND dashboard. ----
+    var requests = [
+      { ref:"ADV-104233", name:"Jordan Lee",       id:"901234567", advisor:"Priya Raman",    reason:"Registration planning / hold removal", date:"2026-11-02", status:"Scheduled" },
+      { ref:"ADV-104251", name:"Sofia Martinez",   id:"901998812", advisor:"Kevin O’Brien",  reason:"Graduation check",                    date:"2026-11-03", status:"Reviewed" },
+      { ref:"ADV-104260", name:"Ethan Brooks",     id:"902114470", advisor:"Maria Delgado",  reason:"Registration planning / hold removal", date:"2026-11-02", status:"Submitted" },
+      { ref:"ADV-104272", name:"Hannah Young",     id:"901557320", advisor:"Daniel Cho",     reason:"Change or add a major or minor",       date:"2026-11-04", status:"Submitted" },
+      { ref:"ADV-104218", name:"Marcus Hill",      id:"901300045", advisor:"James Whitaker", reason:"Academic probation plan",              date:"2026-10-28", status:"Completed" },
+      { ref:"ADV-104280", name:"Grace Nguyen",     id:"902450981", advisor:"Aisha Bello",    reason:"Registration planning / hold removal", date:"2026-11-05", status:"Submitted" },
+      { ref:"ADV-104244", name:"Liam Foster",      id:"901876543", advisor:"James Whitaker", reason:"Graduation check",                    date:"2026-11-03", status:"Scheduled" }
+    ];
+    const STAGES = ["Submitted", "Reviewed", "Scheduled", "Completed"];
+
+    // ---- FEATURE 3: Prep assistant ----
+    const prepRules = {
+      quick:     { service:"Walk-in hours (no appointment needed)", length:"About 10 minutes", note:"Tuesdays and Thursdays, 1:00–3:00 p.m., room 210. This saves a full appointment slot for students who need one.",
+                   bring:["The form or question you need answered", "Your student ID card"] },
+      register:  { service:"30-minute advising appointment", length:"30 minutes", note:"Your advisor will remove your registration hold at the end of the meeting.",
+                   bring:["Current degree audit (from the student portal)", "Draft list of next-semester courses", "Two backup course choices"] },
+      major:     { service:"45-minute advising appointment", length:"45 minutes", note:"Bring an idea of which major or minor you are considering.",
+                   bring:["Current degree audit", "\"What-if\" degree audit for the new major", "Completed Change of Major form"] },
+      grad:      { service:"45-minute graduation check", length:"45 minutes", note:"Request this at least one semester before you plan to graduate.",
+                   bring:["Current degree audit", "Any transfer credit or substitution paperwork", "Graduation application confirmation"] },
+      probation: { service:"45-minute success-plan appointment", length:"45 minutes", note:"Required before you can register while on academic probation.",
+                   bring:["Current degree audit", "Unofficial transcript", "Completed Academic Success Plan worksheet"] }
+    };
+    // Registrar rules: registration window depends on credits completed
+    function registrationWindow(credits) {
+      if (credits >= 90) return { date:new Date("2026-11-09T08:00:00"), group:"Seniors (90+ credits)" };
+      if (credits >= 60) return { date:new Date("2026-11-11T08:00:00"), group:"Juniors (60–89 credits)" };
+      if (credits >= 30) return { date:new Date("2026-11-13T08:00:00"), group:"Sophomores (30–59 credits)" };
+      return { date:new Date("2026-11-16T08:00:00"), group:"Freshmen (0–29 credits)" };
+    }
+    function minusBusinessDays(d, n) {
+      const r = new Date(d);
+      while (n > 0) { r.setDate(r.getDate() - 1); if (r.getDay() !== 0 && r.getDay() !== 6) n--; }
+      return r;
+    }
+    const fmt = d => d.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
+
+    document.getElementById("prepBtn").addEventListener("click", () => {
+      const reason = document.getElementById("prepReason").value;
+      const creditsRaw = document.getElementById("prepCredits").value;
+      const out = document.getElementById("prepResult");
+      const credits = Number(creditsRaw);
+      if (!reason || creditsRaw === "" || credits < 0 || credits > 200) {
+        out.innerHTML = '<p class="text-danger">Choose what you need help with and enter credits completed (0–200).</p>';
+        return;
+      }
+      const rule = prepRules[reason];
+      const win = registrationWindow(credits);
+      const deadline = minusBusinessDays(win.date, 2);
+      const checklist = rule.bring.map((item, i) =>
+        `<div class="form-check"><input class="form-check-input prep-check" type="checkbox" id="chk${i}">
+         <label class="form-check-label" for="chk${i}">${item}</label></div>`).join("");
+      out.innerHTML = `
+        <div class="rec-box">
+          <h3 class="h5 mb-1">Recommended: ${rule.service}</h3>
+          <p class="mb-2">${rule.note}</p>
+          <p class="mb-1"><strong>Your registration window (from the Registrar):</strong> ${fmt(win.date)}, ${win.group}</p>
+          <p class="mb-3"><strong>Get advised by:</strong> ${fmt(deadline)} so your hold is cleared in time.</p>
+          <p class="fw-semibold mb-1">What to bring</p>
+          ${checklist}
+          <div class="progress mt-3" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="prepProgress" style="width:0%">0%</div>
+          </div>
+          <p id="prepReady" class="mt-2 mb-0 small text-muted">Check items off as you gather them.</p>
+          ${reason !== "quick" ? '<a href="#find" class="btn btn-pine btn-sm mt-3">Next: find my advisor</a>' : ""}
+        </div>`;
+      // Pre-fill the matching reason in the request form (connects the two features)
+      const map = { register:"Registration planning / hold removal", major:"Change or add a major or minor", grad:"Graduation check", probation:"Academic probation plan" };
+      if (map[reason]) document.getElementById("reason").value = map[reason];
+    });
+    // Checklist progress bar
+    document.getElementById("prepResult").addEventListener("change", e => {
+      if (!e.target.classList.contains("prep-check")) return;
+      const boxes = [...document.querySelectorAll(".prep-check")];
+      const pct = Math.round(boxes.filter(b => b.checked).length / boxes.length * 100);
+      const bar = document.getElementById("prepProgress");
+      bar.style.width = pct + "%"; bar.textContent = pct + "%";
+      document.getElementById("prepReady").textContent = pct === 100 ? "You’re ready for your appointment." : "Check items off as you gather them.";
+    });
+
+    // ---- FEATURE 4: Status tracker ----
+    function renderTracker() {
+      const q = document.getElementById("trackInput").value.trim().toUpperCase();
+      const out = document.getElementById("trackResult");
+      if (!q) { out.innerHTML = '<p class="text-danger mb-0">Enter a reference number or student ID.</p>'; return; }
+      const found = requests.filter(r => r.ref === q || r.id === q);
+      if (!found.length) { out.innerHTML = '<p class="text-danger mb-0">No request found. Check the number, or submit a new request above.</p>'; return; }
+      out.innerHTML = found.map(r => {
+        const idx = STAGES.indexOf(r.status);
+        const stages = STAGES.map((st, i) =>
+          `<div class="stage ${i < idx ? "done" : i === idx ? "current" : ""}">${i + 1}. ${st}</div>`).join("");
+        return `<div class="mb-3"><p class="mb-2"><strong>${r.ref}</strong>: ${r.reason} with ${r.advisor}, preferred ${r.date}</p>
+                <div class="stages">${stages}</div></div>`;
+      }).join("");
+    }
+    document.getElementById("trackBtn").addEventListener("click", renderTracker);
+    document.getElementById("trackInput").addEventListener("keydown", e => { if (e.key === "Enter") renderTracker(); });
+    // "Track this request" closes the modal, then jumps to the tracker with the new reference filled in
+    document.getElementById("goTrack").addEventListener("click", () => {
+      const modalEl = document.getElementById("confirmModal");
+      modalEl.addEventListener("hidden.bs.modal", () => {
+        renderTracker();
+        document.getElementById("track").scrollIntoView();
+      }, { once: true });
+      bootstrap.Modal.getInstance(modalEl).hide();
+    });
+
+    // ---- FEATURE 5: Advisor dashboard ----
+    let sortKey = "date", sortAsc = true;
+    const advSel = document.getElementById("dashAdvisor");
+    advisors.forEach(a => advSel.insertAdjacentHTML("beforeend", `<option>${a.name}</option>`));
+
+    function renderDashboard() {
+      // Summary counts
+      const count = st => requests.filter(r => r.status === st).length;
+      const holdsWaiting = requests.filter(r => r.reason.startsWith("Registration") && (r.status === "Submitted" || r.status === "Reviewed")).length;
+      document.getElementById("stats").innerHTML =
+        STAGES.map(st => `<div class="col-6 col-lg"><div class="stat"><div class="num">${count(st)}</div>${st}</div></div>`).join("") +
+        `<div class="col-12 col-lg"><div class="stat warn"><div class="num">${holdsWaiting}</div>Registration holds not yet scheduled</div></div>`;
+
+      // Search, filter, sort
+      const q = document.getElementById("dashSearch").value.trim().toLowerCase();
+      const st = document.getElementById("dashStatus").value;
+      const adv = advSel.value;
+      let rows = requests.filter(r =>
+        (!q || (r.name + " " + r.id + " " + r.ref).toLowerCase().includes(q)) &&
+        (!st || r.status === st) && (!adv || r.advisor === adv));
+      rows.sort((a, b) => {
+        const A = sortKey === "status" ? STAGES.indexOf(a.status) : a[sortKey];
+        const B = sortKey === "status" ? STAGES.indexOf(b.status) : b[sortKey];
+        return (A > B ? 1 : A < B ? -1 : 0) * (sortAsc ? 1 : -1);
+      });
+      document.getElementById("dashBody").innerHTML = rows.map(r => {
+        const next = STAGES[STAGES.indexOf(r.status) + 1];
+        return `<tr><td>${r.ref}</td><td>${r.name}<br><small class="text-muted">${r.id}</small></td><td>${r.advisor}</td>
+                <td>${r.reason}</td><td>${r.date}</td><td><span class="badge badge-${r.status}">${r.status}</span></td>
+                <td>${next ? `<button class="btn btn-sm btn-outline-success advance" data-ref="${r.ref}">Mark ${next}</button>` : "—"}</td></tr>`;
+      }).join("");
+      document.getElementById("dashEmpty").classList.toggle("d-none", rows.length > 0);
+    }
+    ["dashSearch", "dashStatus", "dashAdvisor"].forEach(id =>
+      document.getElementById(id).addEventListener(id === "dashSearch" ? "input" : "change", renderDashboard));
+    document.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+      const k = th.dataset.key;
+      sortAsc = (sortKey === k) ? !sortAsc : true;
+      sortKey = k;
+      renderDashboard();
+    }));
+    // Staff advance a request to its next workflow stage; tracker reflects it
+    document.getElementById("dashBody").addEventListener("click", e => {
+      if (!e.target.classList.contains("advance")) return;
+      const r = requests.find(x => x.ref === e.target.dataset.ref);
+      r.status = STAGES[STAGES.indexOf(r.status) + 1];
+      renderDashboard();
+      if (document.getElementById("trackResult").innerHTML) renderTracker();
+    });
+    renderDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ridgeview State University | Business Advising Center (Draft 1)</title>
+
+  <!-- Bootstrap 5 CSS (responsive grid, navbar, components) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Fonts: serif for headings, sans-serif for body text -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Color and type tokens ===== */
+    :root {
+      --ink: #1d2b3a;      /* main text, navbar */
+      --pine: #2f6b4f;     /* university green */
+      --pine-dark: #234f3b;
+      --paper: #f6f7f4;    /* page background */
+      --sun: #e9b949;      /* highlight color */
+      --line: #d6ddd8;     /* borders */
+    }
+    body { font-family: "Public Sans", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; }
+    .navbar { background: var(--ink); }
+    .navbar-brand { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; }
+
+    /* Hero section */
+    .hero { background: var(--pine); color: #fff; padding: 4.5rem 0 3.5rem; border-bottom: 6px solid var(--sun); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; line-height: 1.1; }
+    .hero p { max-width: 60ch; font-size: 1.1rem; opacity: .92; }
+
+    section { padding: 3.5rem 0; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; height: 100%; }
+
+    /* Current process steps (a real sequence, so numbered) */
+    .step-num { display: inline-block; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sun); color: var(--ink);
+                font-weight: 600; text-align: center; line-height: 2rem; margin-right: .5rem; }
+
+    .update { border-left: 4px solid var(--pine); background: #fff; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .update small { color: #5b6773; }
+
+    footer { background: var(--ink); color: #cfd6dc; padding: 2rem 0; }
+    footer a { color: #fff; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">RSU Business Advising</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION: organization and process ===== -->
+  <header class="hero" id="home">
+    <div class="container">
+      <h1>Meet with your business advisor</h1>
+      <p class="mt-3">The Ridgeview State University College of Business Advising Center helps undergraduate students
+         plan courses, stay on track for graduation, and clear registration holds. This page explains how to
+         schedule an advising appointment.</p>
+      <a href="#contact" class="btn btn-warning btn-lg mt-2">How to request an appointment</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ABOUT THE PROCESS: who uses it and why ===== -->
+    <section id="about">
+      <div class="container">
+        <h2 class="mb-4">About the advising appointment process</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="panel">
+              <h3 class="h5">Who uses this process</h3>
+              <p>About 2,400 undergraduate business majors and pre-business students use advising each year.
+                 Six academic advisors, two front-desk student assistants, and the advising director manage the requests.</p>
+              <h3 class="h5 mt-3">Why it matters</h3>
+              <p class="mb-0">Every business student must meet with an advisor once per semester to have their registration
+                 hold removed. Advising also covers changing majors, adding a minor, graduation checks, and academic probation plans.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="panel">
+              <h3 class="h5">How to get an appointment today</h3>
+              <p><span class="step-num">1</span>Find your advisor on the list below (assigned by last name).</p>
+              <p><span class="step-num">2</span>Email your advisor or call the front desk at (801) 555-0142 with your student ID, reason, and times you are free.</p>
+              <p><span class="step-num">3</span>Wait for an email reply with an appointment time (usually 2–5 business days).</p>
+              <p class="mb-0"><span class="step-num">4</span>Bring your degree audit printout to the appointment.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static advisor assignment list -->
+        <div class="panel mt-4">
+          <h3 class="h5">Advisor assignments</h3>
+          <div class="table-responsive">
+            <table class="table mb-0">
+              <thead><tr><th>Student last name</th><th>Advisor</th><th>Email</th></tr></thead>
+              <tbody>
+                <tr><td>A–C</td><td>Maria Delgado</td><td>mdelgado@rsu.edu</td></tr>
+                <tr><td>D–H</td><td>James Whitaker</td><td>jwhitaker@rsu.edu</td></tr>
+                <tr><td>I–L</td><td>Priya Raman</td><td>praman@rsu.edu</td></tr>
+                <tr><td>M–P</td><td>Kevin O’Brien</td><td>kobrien@rsu.edu</td></tr>
+                <tr><td>Q–S</td><td>Aisha Bello</td><td>abello@rsu.edu</td></tr>
+                <tr><td>T–Z</td><td>Daniel Cho</td><td>dcho@rsu.edu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CURRENT INFORMATION / PROCESS UPDATES ===== -->
+    <section class="pt-0">
+      <div class="container">
+        <h2 class="mb-4">Current information</h2>
+        <div class="update">
+          <strong>Spring 2027 registration opens November 9.</strong>
+          <p class="mb-0">Advising holds must be cleared before your registration time. Appointments fill quickly in late October and early November.</p>
+          <small>Posted October 20, 2026</small>
+        </div>
+        <div class="update">
+          <strong>Walk-in hours</strong>
+          <p class="mb-0">Quick questions (under 10 minutes) are answered Tuesdays and Thursdays, 1:00–3:00 p.m., Business Building room 210. Wait times can exceed one hour.</p>
+          <small>Posted September 2, 2026</small>
+        </div>
+        <div class="update">
+          <strong>Graduation checks</strong>
+          <p class="mb-0">Students graduating in May 2027 should request a graduation check appointment before December 1.</p>
+          <small>Posted September 2, 2026</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: contact and social links ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <h2 class="h5 text-white">Contact the Advising Center</h2>
+          <p class="mb-1">Business Building, Room 210</p>
+          <p class="mb-1">Phone: (801) 555-0142</p>
+          <p class="mb-0">Email: <a href="mailto:bizadvising@rsu.edu">bizadvising@rsu.edu</a></p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-1">Office hours: Monday–Friday, 8:00 a.m.–5:00 p.m.</p>
+          <p class="mb-0"><a href="#">Instagram</a> | <a href="#">LinkedIn</a> | <a href="#">Facebook</a></p>
+        </div>
+      </div>
+      <p class="small mt-3 mb-0">© 2026 Ridgeview State University. Draft 1: As-is process.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (needed for the mobile navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
