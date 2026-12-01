@@ -26,7 +26,7 @@ WOC should build a standardized, store-level ROI dashboard and capital request w
 ## Repository Structure
 | Folder | Course Lab | What's inside | How it supports the WOC recommendation |
 |---|---|---|---|
-| `/lab-02-tableau` | Lab 2: Tableau Data Visualization | `WOC_Tableau_Dashboard.twb`, `woc_track_e_finance.csv` | Analysis of all 400 WOC investments: ROI by asset type and location, cost vs. net profit, revenue vs. maintenance by location |
+| `/lab-02-tableau` | Lab 2: Tableau Data Visualization | `Tableau_Avg_ROI_by_Asset_and_Location.png` (screenshot), `WOC_Tableau_Dashboard.twb`, `woc_track_e_finance.csv` | Analysis of all 400 WOC investments: ROI by asset type and location, cost vs. net profit, revenue vs. maintenance by location |
 | `/lab-03-thunkable` | Lab 3: Thunkable Mobile App | `Lab3_WOC_ROI_Calculator.pdf` | Mobile ROI calculator for WOC store managers, with reflection and consulting memo |
 | `/lab-07-web-prototype` | Lab 7: Building a Web Page with ChatGPT | `advising-site/` (Lab 7 site, three versions, report); `woc-dashboard/` (WOC prototype and prompt log) | AI-built web prototype: request form, validation, tracker and dashboard, applied to WOC capital requests |
 | `/lab-08-ai-assistant` | Lab 8: AI Social Media Assistant | `Lab8_AI_Social_Media_Assistant.pdf` | AI assistant design with human review and a tested failure case, applied to AI-drafted investment summaries |
