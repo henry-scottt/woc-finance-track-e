@@ -31,7 +31,7 @@ WOC should build a standardized, store-level ROI dashboard and capital request w
 | `/lab-07-web-prototype` | Lab 7: Building a Web Page with ChatGPT | `advising-site/` (Lab 7 site, three versions, report); `woc-dashboard/` (WOC prototype and prompt log) | AI-built web prototype: request form, validation, tracker and dashboard, applied to WOC capital requests |
 | `/lab-08-ai-assistant` | Lab 8: AI Social Media Assistant | `Lab8_AI_Social_Media_Assistant.pdf` | AI assistant design with human review and a tested failure case, applied to AI-drafted investment summaries |
 | `/lab-10-ai-proposal` | Lab 10: AI Executive Proposal | `Lab10_AI_Executive_Proposal.pdf` | AI proof of concept, pilot plan, sourcing and governance, applied to WOC's rollout and oversight rules |
-| `/presentation` | Final presentation | `WOC_Track_E_Presentation.pptx` and `.pdf`, `WOC_Risk_Register.md` | Executive consulting presentation and the risk register behind its governance slide |
+| `/presentation` | Final presentation | `WOC_Track_E_Presentation.pptx` and `.pdf`, `Presentation_Script.pdf`, `WOC_Risk_Register.md` | Executive consulting presentation and the risk register behind its governance slide |
 
 ## Artifact Descriptions
 **Lab 2: Tableau dashboard (WOC data).** Tableau workbook built on the WOC dataset with three views: Average ROI by Asset Type and Location, Initial Cost vs. Net Profit by Asset Type, and Total Revenue vs. Total Maintenance Cost by Location. It showed that Park City is the only store with positive net profit and that the same asset performs very differently by store. It also exposed data gaps: figures are year to date only, and there are no utilization or useful-life fields.
@@ -44,7 +44,7 @@ WOC should build a standardized, store-level ROI dashboard and capital request w
 
 **Lab 10: AI executive proposal.** An AI proof of concept for another client (Decathlon) built in Google Teachable Machine: 93% validation accuracy, but only 51% confidence on one item. The proposal covers a pilot plan with go/no-go KPIs, hybrid sourcing and governance. For WOC, it shapes our rollout (pilot at one store first) and our rule that low-confidence or high-value cases go to a person.
 
-**Presentation and risk register.** A 12-slide, roughly 10-minute executive presentation with screenshots from each lab, and a five-risk register (likelihood, impact, control, owner) behind the governance slide.
+**Presentation, script and risk register.** A 12-slide, roughly 10-minute executive presentation with screenshots from each lab, split evenly across our four presenters (Kolby slides 1–3, Alaina 4–6, Henry 7–9, Isaac 10–12); the speaking script; and a five-risk register (likelihood, impact, control, owner) behind the governance slide.
 
 ## Data Source
 `woc_track_e_finance.csv`: 400 capital investment records (Jan–Dec 2025) with location, asset type, initial cost, year-to-date revenue and maintenance cost, net profit and ROI.
